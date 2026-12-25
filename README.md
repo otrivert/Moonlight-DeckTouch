@@ -1,8 +1,8 @@
-# Moonlight-DeckTouch 1.2.0
+# Moonlight-DeckTouch 1.2.1
 
 Steam Deck OLED의 내장 패드를 Moonlight V+ 스트리밍에 사용하는 비공식 Decky 플러그인입니다. 좌우 트랙패드 역할, 압력, 마우스 감도와 후면 버튼을 프로필별로 지정합니다. 원본 AppImage는 수정하지 않습니다.
 
-**[설치 ZIP 다운로드](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.2.0/Moonlight-DeckTouch-1.2.0.zip)** · [소스 및 테스트](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.2.0/Moonlight-DeckTouch-1.2.0-source.zip)
+**[설치 ZIP 다운로드](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.2.1/Moonlight-DeckTouch-1.2.1.zip)** · [소스 및 테스트](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.2.1/Moonlight-DeckTouch-1.2.1-source.zip)
 
 SteamOS x86-64 · Steam Deck OLED 28de:1205 · Decky Loader · Python 3 · [Moonlight V+](https://github.com/Weicoz/moonlight-qt-plus) Linux AppImage (SDL2 또는 SDL2-compat). 호스트의 가상 컨트롤러 지원에 따라 기능이 달라집니다.
 
@@ -18,15 +18,18 @@ SteamOS x86-64 · Steam Deck OLED 28de:1205 · Decky Loader · Python 3 · [Moon
 ## 저장소 안내
 이 저장소 루트의 기존 play.sh 및 패치 스크립트는 [v1.0.0](https://github.com/otrivert/Moonlight-DeckTouch/tree/v1.0.0) 전용입니다. **Decky 설치 및 빌드에는 위 릴리스의 설치 ZIP 또는 별도 소스 ZIP을 사용하세요.** GitHub가 자동 생성하는 Source code ZIP은 설치용이 아닙니다.
 
+## 시험판 사용
+1.2.0 사용자는 업데이트 확인으로 1.2.1을 먼저 설치합니다. 업데이트 관리에서 **시험판 채널**을 켜고 업데이트 확인을 누르면 최근 릴리스 30개 중 가장 높은 시험판을 조회합니다. 정식 빌드는 패널을 열 때 정식 채널로 시작합니다. 시험판에서는 기본으로 시험판을 조회하며 채널을 끄고 확인하면 정식 복귀가 가능합니다.
+
 ## 게임 모드에서 업데이트
 처음 설치하거나 1.1.0에서 올릴 때는 Moonlight를 종료하고 Decky 설정 → 개발자 → Install Plugin from URL에 아래 주소를 입력하세요.
 
-`https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.2.0/Moonlight-DeckTouch-1.2.0.zip`
+`https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.2.1/Moonlight-DeckTouch-1.2.1.zip`
 
 이후에는 플러그인 아래쪽 **업데이트 관리 → 업데이트 확인**을 누릅니다. 자동 조회하지 않습니다. 새 정식 버전이 있으면 Moonlight 종료 후 설치 버튼을 누르세요. ZIP의 SHA-256과 내부 버전을 확인하고 설정 저장이 끝나면 Decky에 설치 확인을 요청합니다. Decky 버전에 따라 확인창이 열리지 않으면 **설치 주소 복사** 후 위 URL 설치 메뉴를 사용하세요.
 
 ## 설치
-1. Decky Loader 개발자 메뉴에서 Moonlight-DeckTouch-1.2.0.zip을 설치합니다. 이전 버전과 같은 이름으로 설치합니다.
+1. Decky Loader 개발자 메뉴에서 Moonlight-DeckTouch-1.2.1.zip을 설치합니다. 이전 버전과 같은 이름으로 설치합니다.
 2. 신뢰하는 원본 Moonlight V+ AppImage에 실행 권한을 주고 Steam에 비 Steam 게임으로 추가합니다. 기존 패치의 play.sh나 play-decky.sh는 사용하지 않습니다. Proton 강제 사용은 끄세요.
 3. Moonlight를 종료하고 … → Decky → Moonlight-DeckTouch → Steam → 실행 옵션을 엽니다. 단독 또는 MAKO와 함께를 선택합니다. MAKO 병용은 ~/.local/bin/mako-run이 실행 가능해야 합니다. MAKO 설치는 별도입니다.
    - 직접 적용은 목록에서 원본 Moonlight V+ 항목을 선택하고 현재 값과 실행 예정 값을 확인한 뒤 단독 옵션 적용 또는 MAKO 병용 옵션 적용을 누릅니다. 선택만으로는 저장되지 않습니다. Steam 저장 확인 완료가 표시되어야 합니다. Steam이 응답한 뒤 이전 옵션 복원이 가능합니다. 복원 기록은 플러그인을 다시 로드하면 사라지므로 원래 옵션을 따로 보관하세요.
