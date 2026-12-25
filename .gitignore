@@ -1,0 +1,6 @@
+/runtime/
+/private/
+/.build.*/
+*.log
+*.AppImage
+__pycache__/
