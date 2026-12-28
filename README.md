@@ -1,78 +1,86 @@
-# Moonlight-DeckTouch 1.3.0
+# Moonlight-DeckTouch 2.0.1
 
-Steam Deck OLED의 내장 컨트롤러로 Moonlight V+를 사용할 때 자이로와 트랙패드를 따로 설정하는 비공식 Decky 플러그인입니다. 원본 AppImage를 수정하지 않습니다.
+[설치 ZIP · Download ZIP](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v2.0.1/Moonlight-DeckTouch-2.0.1.zip) · [릴리스 · Releases](https://github.com/otrivert/Moonlight-DeckTouch/releases) · [소스 및 테스트 · Source and tests](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v2.0.1/Moonlight-DeckTouch-2.0.1-source.zip)
 
-**[설치 ZIP](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.3.0/Moonlight-DeckTouch-1.3.0.zip)** · [소스와 테스트](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v1.3.0/Moonlight-DeckTouch-1.3.0-source.zip) · [릴리스](https://github.com/otrivert/Moonlight-DeckTouch/releases/latest)
+> v2.0.1은 모의 검사를 통과했으며 Steam Deck 실기 확인은 진행 전입니다.  
+> v2.0.1 passed offline tests. Testing on a physical Steam Deck is pending.
 
-**프리뷰 11에서 업데이트**하려면 Moonlight를 완전히 종료하고 기존 플러그인에서 **시험판 채널을 끈 뒤 업데이트 확인 → v1.3.0 설치**를 선택하세요. Decky 확인창에서 승인하세요. 프로필을 유지하며 이전 가상 패드 우선 설정은 해제되고 패드 중복 차단은 자동 적용됩니다.
+## 왜 만들었나요? · Why DeckTouch?
 
-## 어떤 입력을 쓸까요?
+스트리밍 중 지도나 인벤토리를 닫을 때 손을 뗀 뒤에도 터치가 남거나, 패드를 건드리면 조준이 함께 움직이는 문제를 줄이기 위해 만들었습니다.
 
-**입력**에서 두 패스스루를 각각 설정합니다. **켜면 DeckTouch가 덱 입력을 직접 사용하고, 끄면 Moonlight에 지정한 Steam Input 동작을 우선합니다.** 패스스루 변경 후에는 Moonlight를 완전히 종료하고 다시 실행하세요. 호스트의 DualSense 인식은 호스트 스트리밍 서버의 가상 컨트롤러 설정과 게임 지원 여부에 달려 있습니다.
+DeckTouch was built to reduce lingering touches after leaving a map or inventory and to keep trackpad input from moving your aim unintentionally.
 
-| 자이로 | 트랙패드 | 추천 상황과 설정 |
-| --- | --- | --- |
-| 켬 | 켬 | 게임 자체의 자이로 조준과 DualSense 터치패드를 씁니다. 게임에서 자이로를 켜고 DeckTouch에서 패드 배치를 고르세요. |
-| 끔 | 켬 | 게임이 자이로를 지원하지 않으면 Steam Input에서 자이로 출력을 오른쪽 조이스틱으로 지정하세요. 트랙패드는 DeckTouch 설정을 유지합니다. |
-| 켬 | 끔 | 게임의 네이티브 자이로를 쓰면서 패드 동작은 Steam에서 지정합니다. 패드 접촉 중과 뗀 직후 약 60ms 동안 가상 패드 입력을 반영하므로 긴 매크로는 끊길 수 있습니다. |
-| 끔 | 끔 | 두 기능 모두 Steam Input 게임패드 레이아웃을 사용합니다. Steam Input을 활성화하세요. |
 
-### 햅틱을 유지하면서 중복 입력 줄이기
+Moonlight V+용 비공식 Decky 플러그인입니다. 게임이 자이로를 지원하지 않아도 Steam Input으로 조준하면서 덱의 트랙패드를 DualSense 터치패드로 쓸 수 있습니다. 원본 AppImage 수정이나 Windows 보조 프로그램이 필요 없습니다.
 
-- **트랙패드 햅틱은 Steam Input 설정을 따릅니다.** 동작을 비웠을 때 진동이 사라지면 Steam에서 해당 패드에 방향키 동작을 배정하고 햅틱을 켜세요. DeckTouch에서 좌우 반전을 써도 됩니다. 패스스루가 켜져 있다면 오른쪽 패드에 오른쪽 스틱이나 R3를 중복 배정하지 않는 편이 좋습니다.
-- **패드 중복 차단은 자동입니다.** 자이로 끔 · 패드 켬 조합에서는 오른쪽 패드에 손을 대는 동안과 뗀 직후 약 60ms 동안 Steam 오른쪽 축 대신 물리 스틱을 사용합니다. 조이스틱 자이로도 이때 잠시 멈출 수 있습니다. 자이로 활성화를 오른쪽 패드 터치 대신 스틱 터치나 다른 버튼으로 지정하세요.
-- **별도 마우스·키보드 출력은 동시에 들어올 수 있습니다.** 네이티브 자이로로 조준할 때 화면이 두 번 움직이면 Steam의 자이로 마우스 출력을 끄세요. 이미 합쳐진 게임패드 신호도 완전히 분리할 수 없습니다. 후면 버튼에 같은 동작을 두 번 할당하지 마세요.
-- **관리 → 게임 진동**은 게임이 보낸 진동에만 적용됩니다. 100%는 원래 세기, 기본은 200%, 최대 출력은 신호가 있는 모터를 최대치로 올립니다. SteamOS와 기기의 한계는 유지됩니다.
+This unofficial Moonlight V+ Decky plugin pairs Steam Input aiming in games without gyro support with DualSense touchpad controls. No AppImage changes or Windows helper needed.
 
-## 처음 설치하기
+## 호환성 · Compatibility
 
-SteamOS x86-64 · Steam Deck OLED (28de:1205) · Decky Loader · Python 3 · [Moonlight V+](https://github.com/Weicoz/moonlight-qt-plus) Linux AppImage (SDL2 또는 SDL2-compat)를 기준으로 합니다.
+- Steam Deck OLED 내장 컨트롤러 · Built-in controller (28de:1205)
+- SteamOS x86-64 · Decky Loader · Python 3
+- [Moonlight V+](https://github.com/Weicoz/moonlight-qt-plus) Linux AppImage (SDL2 / SDL2-compat)
+- 네이티브 모션과 터치는 호스트의 DualSense 에뮬레이션 및 게임 지원이 필요합니다.  
+  Native motion and touch require DualSense emulation on the host and support in the game.
 
-1. Decky Loader 개발자 메뉴에서 Moonlight-DeckTouch-1.3.0.zip을 설치합니다. 이전 버전과 같은 이름으로 설치합니다.
-2. 신뢰하는 원본 Moonlight V+ AppImage에 실행 권한을 주고 Steam에 비 Steam 게임으로 추가합니다. 기존 패치의 play.sh나 play-decky.sh는 사용하지 않습니다. Proton 강제 사용은 끄세요.
-3. Moonlight를 종료하고 … → Decky → Moonlight-DeckTouch → 관리 → 실행 옵션을 엽니다. 단독 또는 MAKO와 함께를 선택합니다. MAKO 병용은 ~/.local/bin/mako-run이 실행 가능해야 합니다. MAKO 설치는 별도입니다.
-   - 직접 적용은 목록에서 원본 Moonlight V+ 항목을 선택하고 현재 값과 실행 예정 값을 확인한 뒤 단독 옵션 적용 또는 MAKO 병용 옵션 적용을 누릅니다. 선택만으로는 저장되지 않습니다. Steam 저장 확인 완료가 표시되어야 합니다. Steam이 응답한 뒤 이전 옵션 복원이 가능합니다. 복원 기록은 플러그인을 다시 로드하면 사라지므로 원래 옵션을 따로 보관하세요.
-   - 수동 설정은 실행 옵션 복사를 누르고 Steam 속성에 붙여넣습니다. 알 수 없는 사용자 지정 옵션은 기본 명령만 복사하므로 추가 인수는 별도로 유지하세요. 복잡한 사용자 지정 옵션은 자동 변경하지 않습니다.
-   - 단독 모드로 전환하면 인식된 MAKO 접두어를 제거합니다. DeckTouch 사용 스위치만 끄면 Steam 옵션은 그대로 유지됩니다.
-   - 아래는 기본 경로의 단독 실행 예시입니다.
+## 설치 · Installation
 
+1. Moonlight를 완전히 종료하고 기존 Steam 실행 옵션을 복사해 두세요. 업데이트 전에는 **프로필 관리 → 백업 및 복원**에서 프로필을 내보내고 이전 ZIP도 보관하세요.  
+   Quit Moonlight and save your Steam launch options. Before upgrading, export profiles under **Profiles → Backup & Restore** and keep the previous ZIP.
+2. Decky Loader 개발자 메뉴에서 위 설치 ZIP을 압축 그대로 선택하세요.  
+   In Decky Loader’s developer menu, install the ZIP above without extracting it.
+3. 원본 AppImage에 실행 권한을 주고 Steam에 비 Steam 게임으로 추가하세요. Proton 강제 사용은 끄세요.  
+   Make the original AppImage executable, add it to Steam as a non-Steam game and disable forced Proton compatibility.
+
+## 실행 옵션 · Launch options
+
+**… → Decky → Moonlight-DeckTouch → 관리 → 실행 옵션**에서 원본 AppImage 항목과 모드를 고르고 **적용** 후 Steam 저장 확인을 기다리세요. 수동 설정은 Steam 속성에 아래 한 줄을 붙여넣고 별도 인수를 유지하세요.
+
+In **… → Decky → Moonlight-DeckTouch → Maintenance → Launch options**, select the original AppImage and mode. Press **Apply** and wait for Steam confirmation. For manual setup, paste one command into Steam Properties and keep custom arguments.
+
+**단독 · Standalone**
 ```bash
 python3 -I "$HOME/homebrew/plugins/Moonlight-DeckTouch/bin/run.py" %command%
 ```
 
-MAKO 병용 예시입니다.
-
+**MAKO 병용 · With MAKO** (별도 설치 및 실행 권한 필요 · Requires a separate, executable mako-run)
 ```bash
 /home/deck/.local/bin/mako-run python3 -I "$HOME/homebrew/plugins/Moonlight-DeckTouch/bin/run.py" %command%
 ```
 
-4. 관리 → DeckTouch 사용을 켜고 Steam에서 Moonlight를 실행하세요. 호스트에서 DualSense 에뮬레이션과 모션·터치 지원을 확인하세요. AppImage를 같은 위치와 이름으로 교체하면 보통 실행 옵션이 유지됩니다.
-5. 이후에는 **관리 → 업데이트 관리**에서 업데이트를 직접 확인하세요. 시험판 채널은 시험판만 조회합니다. 자동 설치되지 않습니다.
+**고급 설정 → DeckTouch 사용**을 켜고 Steam에서 Moonlight를 실행하세요.  
+Turn on **Advanced → Enable DeckTouch** and launch Moonlight from Steam.
 
-## 프로필과 입력 설정
+## 기능과 예시 · Features and examples
 
-| 기본 프로필 | 왼쪽 패드 | 오른쪽 패드 |
-| --- | --- | --- |
-| 1 | 8방향 방향키 | 전체 터치패드 |
-| 2 | 터치패드 왼쪽 절반 | 터치패드 오른쪽 절반 |
-| 3 | 4방향 스크롤 | 마우스 |
+홈에서 자이로와 트랙패드 패스스루를 각각 선택하세요. 켜면 DeckTouch가 직접 읽고 끄면 Steam Input을 우선합니다.  
+On Home, set each passthrough to ON for direct input or OFF to prioritize Steam Input.
 
-- **프로필**에서 이름 변경, 복제, 초기화를 할 수 있습니다. 이름은 1~20자, 최대 24개까지 저장합니다. 첫 세 개는 상단에서, 나머지는 전체 프로필에서 고르세요. 변경은 자동 저장됩니다. 일반 키와 감도는 손을 떼면 적용됩니다. 입력 경로가 다른 프로필로 전환하거나 사용 스위치·실행 옵션을 바꾸면 재실행하세요.
-- **입력 → 버튼**에서 L4, R4, L5, R5를 지정합니다. 기본은 L3, X, Y, A입니다.
-- **입력 → 스틱**에서 터치와 물리 클릭을 구분해 설정합니다. 달리기 프리셋은 왼쪽 스틱을 짧게 터치하고 다시 터치한 채 유지하면 손을 뗄 때까지 L3를 누릅니다. 게임에서 달리기를 누르는 동안 유지로 설정하세요. 같은 쪽의 더블 터치와 더블 터치 후 유지는 하나만 선택할 수 있습니다. 다른 동작은 조건이 겹치면 함께 실행됩니다.
-- **입력 → 트랙패드**에서 빠른 설정 또는 좌우 개별 역할을 고르세요. 좌우 반전은 왼쪽 전체 터치패드와 오른쪽 방향키입니다. 좌우 분할에서 이어쓰기를 켜면 양쪽을 터치하다 먼저 댄 손을 떼어도 나머지 손으로 계속 움직입니다. 독립적인 두 손가락 입력이 필요하면 끄세요. 스와이프 감도는 이동 거리를 조절합니다.
-- **스크롤 + 마우스**에서는 왼쪽으로 스크롤하고 오른쪽으로 포인터를 움직입니다. 터치만으로 클릭되지 않습니다. 짧게 누르면 좌클릭, 두 번 누르면 더블클릭, 누르고 바로 움직이면 드래그, 제자리에서 0.5초 누르면 우클릭입니다. Moonlight의 상대 좌표 마우스와 마우스 캡처를 확인하세요.
-- **압력 및 데드존**에서 클릭 3500, 해제 2000부터 시작하세요. 가볍게 누르려면 클릭 기준을 낮추고 해제는 그보다 낮게 두세요. 오클릭이 잦으면 클릭 기준을 높이세요. 방향키가 중앙에서 튀면 데드존을 기본 7500보다 높여 보세요.
+| 자이로 · Gyro | 패드 · Pads | 사용 예시 · Example |
+|---|---|---|
+| ON | ON | 게임 자이로 조준과 DualSense 터치 · In-game gyro aim and DualSense touch |
+| OFF | ON | Steam 자이로를 오른쪽 스틱에 할당 · Map gyro to right stick in Steam |
+| ON | OFF | 게임 자이로와 Steam 패드 배치 · Native gyro with Steam trackpad bindings |
+| OFF | OFF | Steam Input 게임패드 배치 활성화 · Enable a Steam Input gamepad layout |
 
-## 입력이 안 될 때
+프로필 2는 두 패드를 터치패드 좌우로 나눕니다. 프로필 3은 왼쪽 스크롤, 오른쪽 마우스입니다. **매크로**에서 R4에 즉시 발동과 A 자동 두 번을 지정하면 한 번 눌러 A가 두 번 입력됩니다.  
+Profile 2 splits touch across both pads. Profile 3 scrolls on the left and moves the pointer on the right. Under **Macros**, set R4 to trigger immediately and send A twice per press.
 
-1. **진단 → 입력 경로 · 터치 진단**을 스트리밍 중 한 번 누르고 패널을 닫으세요. 입력을 시험한 뒤 다시 조회하세요. 덱 자체의 컨트롤러 테스트와 스트리밍 출력은 다릅니다.
-2. **조이스틱 자이로**는 Steam Input에서 오른쪽 조이스틱과 항상 켜기로 설정하고 스틱과 패드에서 손을 뗀 채 덱만 기울이세요. Steam 입력과 출력은 직전 조회 이후 오른쪽 축 최대값입니다. 입력이 0이면 Steam 레이아웃과 활성화 조건을, 입력만 있으면 패드 접촉과 차단 횟수를 확인하세요. SDL 이벤트 수는 누적이며 호스트 수신을 보장하지 않습니다.
-3. **네이티브 자이로**가 반응하지 않으면 Moonlight 모션 설정과 게임의 자이로 지원을 먼저 확인하세요. 기울여도 원시 값이 계속 0일 때만 **관리 → 고급 설정 → 자이로 자동 복구**를 켜세요. 기본은 꺼짐입니다. 0.6초 이상 60개 이상의 연속 영점 보고가 들어오면 센서 출력을 최대 3회 다시 요청합니다. Steam 레이아웃은 수정하지 않습니다.
-4. **진단 → 스틱 센서 진단**에서 양쪽 정전식 터치와 L3·R3 클릭을 따로 확인하세요. 마우스 클릭이 감지되지 않으면 누르는 힘으로 클릭을 켜고 최대 압력과 클릭 기준을 비교하세요.
+### 입력 설정 · Input mapping
 
-## 제거와 빌드
+- 후면 버튼·스틱·트랙패드의 43개 입력에 누르기, 길게 누르기, 두 번 누르기를 지정하세요. 반복, 토글, 동시 출력, 최대 8단계 순차 입력을 지원합니다. 수동 프로필은 최대 24개입니다.  
+  Map 43 rear button, stick and trackpad inputs to a press, long press or double press. Choose repeat, toggle, simultaneous output or sequences of up to eight steps. Save up to 24 manual profiles.
+- **예시** — 매크로 → 왼쪽 패드 → 원형 → 8번 ↖에서 누르기, 1초 유지, ←를 고르세요. 유지 시간을 1250ms로 바꾸면 짧게 터치해도 왼쪽 방향키가 1.25초간 눌립니다.  
+  **Example** — Under Macros, set the left pad to Radial and choose sector 8 ↖. Select Press, Hold 1 s and D-pad Left. Change Duration to 1250 ms to hold Left for 1.25 seconds with a tap.
 
-문제가 생기면 관리에서 DeckTouch 사용을 끄고 재실행하세요. 제거 전에는 Steam 실행 옵션을 원래대로 복원하세요. 설정은 `~/.config/moonlight-decktouch/`에 있습니다. SDL3 직접 사용, 정적 링크, Flatpak은 호환을 보장하지 않습니다.
+## 복구와 한계 · Recovery and limits
 
-저장소 루트의 패치 스크립트는 구형 v1.0.0 전용입니다. GitHub 자동 생성 Source code 대신 위 **소스와 테스트** ZIP을 풀고 Linux x86-64에서 C 컴파일러, Node.js 18 이상, Python 3.9 이상을 준비한 뒤 `bash build.sh`를 실행하세요. 모의 테스트와 빌드를 수행하며 실제 Steam 및 호스트 연동은 별도 확인이 필요합니다.
+입력이 없으면 스트리밍 중 **입력 진단**을 확인하세요. 경로가 바뀌거나 DeckTouch를 끄면 Moonlight를 완전히 종료한 뒤 다시 실행하세요. 제거 전에는 Steam 실행 옵션을 복원하세요. 롤백은 이전 ZIP을 재설치하고 백업을 가져오세요.  
+If input fails, check **Diagnostics** midstream. Restart Moonlight after switching routes or disabling DeckTouch. Restore Steam launch options before uninstalling. To roll back, reinstall the previous ZIP and import your backup.
+
+게임별 자동 전환과 레이어는 없습니다. 햅틱은 Steam Input 설정을 따릅니다. Flatpak, SDL3 직접 사용 및 정적 링크 빌드는 호환을 보장하지 않습니다.  
+No per-game auto-switching or layers. Steam Input controls pad haptics. Flatpak, native SDL3 and statically linked builds may be incompatible.
+
+현재 버전의 소스와 빌드 방법은 상단의 소스 및 테스트 ZIP에 있습니다. 저장소 루트의 이전 설치 스크립트는 사용하지 마세요.  
+Use the linked source and tests ZIP for the current build. Skip the legacy installation scripts in the repository root.
