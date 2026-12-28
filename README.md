@@ -1,9 +1,9 @@
-# Moonlight-DeckTouch 2.0.1
+# DeckTouch 2.0.2
 
-[설치 ZIP · Download ZIP](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v2.0.1/Moonlight-DeckTouch-2.0.1.zip) · [릴리스 · Releases](https://github.com/otrivert/Moonlight-DeckTouch/releases) · [소스 및 테스트 · Source and tests](https://github.com/otrivert/Moonlight-DeckTouch/releases/download/v2.0.1/Moonlight-DeckTouch-2.0.1-source.zip)
+[설치 ZIP · Download ZIP](https://github.com/otrivert/DeckTouch/releases/download/v2.0.2/DeckTouch-2.0.2.zip) · [릴리스 · Releases](https://github.com/otrivert/DeckTouch/releases) · [소스 및 테스트 · Source and tests](https://github.com/otrivert/DeckTouch/releases/download/v2.0.2/DeckTouch-2.0.2-source.zip)
 
-> v2.0.1은 모의 검사를 통과했으며 Steam Deck 실기 확인은 진행 전입니다.  
-> v2.0.1 passed offline tests. Testing on a physical Steam Deck is pending.
+> v2.0.2은 모의 검사를 통과했으며 Steam Deck 실기 확인은 진행 전입니다.  
+> v2.0.2 passed offline tests. Testing on a physical Steam Deck is pending.
 
 ## 왜 만들었나요? · Why DeckTouch?
 
@@ -24,6 +24,12 @@ This unofficial Moonlight V+ Decky plugin pairs Steam Input aiming in games with
 - 네이티브 모션과 터치는 호스트의 DualSense 에뮬레이션 및 게임 지원이 필요합니다.  
   Native motion and touch require DualSense emulation on the host and support in the game.
 
+## 기존 사용자 · Switching from Moonlight-DeckTouch
+
+Moonlight를 종료하고 프로필을 백업한 뒤, Steam 실행 옵션을 원래대로 복원하고 Moonlight-DeckTouch를 제거한 다음 아래 순서대로 DeckTouch를 설치하고 실행 옵션을 다시 적용하세요.
+
+Quit Moonlight, back up your profiles, restore the original Steam launch options, uninstall Moonlight-DeckTouch, then install DeckTouch and reapply the launch options as described below.
+
 ## 설치 · Installation
 
 1. Moonlight를 완전히 종료하고 기존 Steam 실행 옵션을 복사해 두세요. 업데이트 전에는 **프로필 관리 → 백업 및 복원**에서 프로필을 내보내고 이전 ZIP도 보관하세요.  
@@ -35,18 +41,18 @@ This unofficial Moonlight V+ Decky plugin pairs Steam Input aiming in games with
 
 ## 실행 옵션 · Launch options
 
-**… → Decky → Moonlight-DeckTouch → 관리 → 실행 옵션**에서 원본 AppImage 항목과 모드를 고르고 **적용** 후 Steam 저장 확인을 기다리세요. 수동 설정은 Steam 속성에 아래 한 줄을 붙여넣고 별도 인수를 유지하세요.
+**… → Decky → DeckTouch → 관리 → 실행 옵션**에서 원본 AppImage 항목과 모드를 고르고 **적용** 후 Steam 저장 확인을 기다리세요. 수동 설정은 Steam 속성에 아래 한 줄을 붙여넣고 별도 인수를 유지하세요.
 
-In **… → Decky → Moonlight-DeckTouch → Maintenance → Launch options**, select the original AppImage and mode. Press **Apply** and wait for Steam confirmation. For manual setup, paste one command into Steam Properties and keep custom arguments.
+In **… → Decky → DeckTouch → Maintenance → Launch options**, select the original AppImage and mode. Press **Apply** and wait for Steam confirmation. For manual setup, paste one command into Steam Properties and keep custom arguments.
 
 **단독 · Standalone**
 ```bash
-python3 -I "$HOME/homebrew/plugins/Moonlight-DeckTouch/bin/run.py" %command%
+python3 -I "$HOME/homebrew/plugins/DeckTouch/bin/run.py" %command%
 ```
 
 **MAKO 병용 · With MAKO** (별도 설치 및 실행 권한 필요 · Requires a separate, executable mako-run)
 ```bash
-/home/deck/.local/bin/mako-run python3 -I "$HOME/homebrew/plugins/Moonlight-DeckTouch/bin/run.py" %command%
+/home/deck/.local/bin/mako-run python3 -I "$HOME/homebrew/plugins/DeckTouch/bin/run.py" %command%
 ```
 
 **고급 설정 → DeckTouch 사용**을 켜고 Steam에서 Moonlight를 실행하세요.  
